@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Esports & Live Hub</title>
+  <script src="https://cdn.jsdelivr.net/npm/hls.js@latest"></script>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #0b0e17;
+      color: #f4f7ff;
+    }
+    header {
+      background: #121829;
+      padding: 14px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid #222b45;
+    }
+    .brand {
+      font-weight: bold;
+      font-size: 18px;
+      color: #00e5ff;
+      letter-spacing: 0.8px;
+    }
+    .ping-badge {
+      background: #1a233b;
+      border: 1px solid #00e5ff66;
+      padding: 6px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      cursor: pointer;
+    }
+    .tabs {
+      display: flex;
+      background: #101524;
+      border-bottom: 1px solid #1e2740;
+    }
+    .tab-btn {
+      flex: 1;
+      padding: 12px;
+      background: none;
+      border: none;
+      color: #9aa6c4;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    .tab-btn.active {
+      color: #00e5ff;
+      border-bottom: 2px solid #00e5ff;
+    }
+    .container {
+      padding: 14px;
+      max-width: 720px;
+      margin: auto;
+    }
+    .card {
+      background: #141b2e;
+      border: 1px solid #232d4a;
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 12px;
+    }
+    .live-tag {
+      display: inline-block;
+      background: #ff2e55;
+      color: #fff;
+      font-size: 11px;
+      font-weight: bold;
+      padding: 3px 8px;
+      border-radius: 6px;
+      margin-bottom: 8px;
+    }
+    .title {
+      font-size: 16px;
+      font-weight: bold;
+      margin: 4px 0;
+    }
+    .meta {
+      color: #9aa6c4;
+      font-size: 13px;
+      margin-bottom: 10px;
+    }
+    .btn {
+      background: #00e5ff;
+      color: #081018;
+      border: none;
+      padding: 9px 14px;
+      border-radius: 8px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    .hidden {
+      display: none;
+    }
+    .player-box {
+      margin-top: 12px;
+      background: #090d16;
+      border: 1px solid #2a3659;
+      border-radius: 10px;
+      padding: 12px;
+      font-size: 13px;
+      color: #cbd5f5;
+    }
+    video, iframe {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      border: none;
+      border-radius: 8px;
+      background: #000;
+      margin-top: 8px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">APEX STREAM & ARENA</div>
+    <div class="ping-badge" id="pingBtn" onclick="checkPing()">Ping: -- ms</div>
+  </header>
+
+  <div class="tabs">
+    <button class="tab-btn active" id="tabStreams" onclick="switchTab('streams')">Live Streams</button>
+    <button class="tab-btn" id="tabMatches" onclick="switchTab('matches')">Matches</button>
+  </div>
+
+  <div class="container" id="streamsSection">
+    <div class="card">
+      <span class="live-tag">LIVE</span>
+      <div class="title">Weekend Scrims Broadcast</div>
+      <div class="meta">Official Channel • Authorized HLS Stream</div>
+      <button class="btn" onclick="openStream('Weekend Scrims Broadcast', 'https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8', 'hls')">Watch Stream</button>
+    </div>
+
+    <div class="card">
+      <span class="live-tag">STREAM</span>
+      <div class="title">Arena Highlights & Embed Channel</div>
+      <div class="meta">Official Embed • Replace URL with your own embed link</div>
+      <button class="btn" onclick="openStream('Arena Highlights & Embed Channel', '', 'embed')">Open Embed</button>
+    </div>
+
+    <div class="player-box hidden" id="streamBox"></div>
+  </div>
+
+  <div class="container hidden" id="matchesSection">
+    <div class="card">
+      <div class="title">Evening Custom Cup</div>
+      <div class="meta">Solo / Squad • Today 8:00 PM • Prize: ₹500</div>
+      <button class="btn" onclick="alert('Room ID & Pass will be shared 15 mins before match.')">Room Info</button>
+    </div>
+
+    <div class="card">
+      <div class="title">Weekend Clash Series</div>
+      <div class="meta">4v4 Format • Saturday 7:00 PM • Slots: 12/16</div>
+      <button class="btn" onclick="alert('Registration & brackets are managed by host.')">Match Details</button>
+    </div>
+  </div>
+
+  <script>
+    let hlsInstance = null;
+
+    function switchTab(tab) {
+      const isStreams = tab === 'streams';
+      document.getElementById('streamsSection').classList.toggle('hidden', !isStreams);
+      document.getElementById('matchesSection').classList.toggle('hidden', isStreams);
+      document.getElementById('tabStreams').classList.toggle('active', isStreams);
+      document.getElementById('tabMatches').classList.toggle('active', !isStreams);
+    }
+
+    function openStream(name, url, type) {
+      const box = document.getElementById('streamBox');
+      box.classList.remove('hidden');
+
+      if (hlsInstance) {
+        hlsInstance.destroy();
+        hlsInstance = null;
+      }
+
+      if (type === 'hls') {
+        box.innerHTML = `<strong>${name}</strong><video id="videoPlayer" controls autoplay playsinline></video>`;
+        const video = document.getElementById('videoPlayer');
+        if (window.Hls && window.Hls.isSupported()) {
+          hlsInstance = new window.Hls();
+          hlsInstance.loadSource(url);
+          hlsInstance.attachMedia(video);
+        } else if (video.canPlayType('application/vnd.apple.mpegurl')) {
+          video.src = url;
+        } else {
+          box.innerHTML += `<p>Browser HLS support nahi mila.</p>`;
+        }
+      } else {
+        box.innerHTML = `<strong>${name}</strong><p>Yahan apna authorized stream/embed URL set karke iframe chala sakte hain.</p>`;
+      }
+      box.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+
+    async function checkPing() {
+      const badge = document.getElementById('pingBtn');
+      badge.textContent = 'Ping: ...';
+      const start = performance.now();
+      try {
+        await fetch('https://www.google.com/generate_204', { mode: 'no-cors', cache: 'no-store' });
+        const ms = Math.round(performance.now() - start);
+        badge.textContent = `Ping: ${ms} ms`;
+      } catch (e) {
+        badge.textContent = 'Ping: Offline';
+      }
+    }
+
+    checkPing();
+  </script>
+</body>
+</html>
