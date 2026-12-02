@@ -1,215 +1,190 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>My Esports & Live Hub</title>
-  <script src="https://cdn.jsdelivr.net/npm/hls.js@latest"></script>
-  <style>
-    body {
-      margin: 0;
-      font-family: Arial, sans-serif;
-      background: #0b0e17;
-      color: #f4f7ff;
-    }
-    header {
-      background: #121829;
-      padding: 14px 16px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      border-bottom: 1px solid #222b45;
-    }
-    .brand {
-      font-weight: bold;
-      font-size: 18px;
-      color: #00e5ff;
-      letter-spacing: 0.8px;
-    }
-    .ping-badge {
-      background: #1a233b;
-      border: 1px solid #00e5ff66;
-      padding: 6px 10px;
-      border-radius: 999px;
-      font-size: 12px;
-      cursor: pointer;
-    }
-    .tabs {
-      display: flex;
-      background: #101524;
-      border-bottom: 1px solid #1e2740;
-    }
-    .tab-btn {
-      flex: 1;
-      padding: 12px;
-      background: none;
-      border: none;
-      color: #9aa6c4;
-      font-weight: bold;
-      cursor: pointer;
-    }
-    .tab-btn.active {
-      color: #00e5ff;
-      border-bottom: 2px solid #00e5ff;
-    }
-    .container {
-      padding: 14px;
-      max-width: 720px;
-      margin: auto;
-    }
-    .card {
-      background: #141b2e;
-      border: 1px solid #232d4a;
-      border-radius: 12px;
-      padding: 14px;
-      margin-bottom: 12px;
-    }
-    .live-tag {
-      display: inline-block;
-      background: #ff2e55;
-      color: #fff;
-      font-size: 11px;
-      font-weight: bold;
-      padding: 3px 8px;
-      border-radius: 6px;
-      margin-bottom: 8px;
-    }
-    .title {
-      font-size: 16px;
-      font-weight: bold;
-      margin: 4px 0;
-    }
-    .meta {
-      color: #9aa6c4;
-      font-size: 13px;
-      margin-bottom: 10px;
-    }
-    .btn {
-      background: #00e5ff;
-      color: #081018;
-      border: none;
-      padding: 9px 14px;
-      border-radius: 8px;
-      font-weight: bold;
-      cursor: pointer;
-    }
-    .hidden {
-      display: none;
-    }
-    .player-box {
-      margin-top: 12px;
-      background: #090d16;
-      border: 1px solid #2a3659;
-      border-radius: 10px;
-      padding: 12px;
-      font-size: 13px;
-      color: #cbd5f5;
-    }
-    video, iframe {
-      width: 100%;
-      aspect-ratio: 16 / 9;
-      border: none;
-      border-radius: 8px;
-      background: #000;
-      margin-top: 8px;
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0d0a10">
+<title>KGL Esports</title>
+<script src="https://cdn.jsdelivr.net/npm/hls.js@1.5.17/dist/hls.min.js"></script>
+<style>
+:root{
+  --ink:#0d0a10; --panel:#1a141c; --line:#33262f; --crimson:#e11d2e; --gold:#f2b84b;
+  --bone:#f3ece4; --mute:#a0929a;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--ink);color:var(--bone);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-tap-highlight-color:transparent}
+body{padding-bottom:76px}
+h1,h2,h3{margin:0;font-style:italic;font-weight:900;letter-spacing:-.02em}
+header{display:flex;align-items:center;gap:10px;padding:10px 14px;border-bottom:1px solid var(--line)}
+header img{width:38px;height:38px;border-radius:8px}
+header .name{font-size:17px;font-weight:900;font-style:italic;flex:1}
+header .name small{display:block;font-size:11px;font-weight:500;font-style:normal;color:var(--mute);letter-spacing:0}
+.ping{background:var(--panel);border:1px solid var(--line);color:var(--bone);padding:7px 11px;border-radius:999px;font-size:12px}
+.hero{position:relative;aspect-ratio:16/9;max-height:300px;width:100%;background:#000 url(assets/bg.gif) center/cover no-repeat}
+.hero::after{content:"";position:absolute;inset:auto 0 0 0;height:50%;background:linear-gradient(transparent,var(--ink))}
+main{max-width:720px;margin:0 auto;padding:6px 14px 20px}
+section{display:none}
+section.on{display:block}
+h2{font-size:22px;margin:14px 0 10px}
+.card{background:var(--panel);border:1px solid var(--line);border-left:3px solid var(--crimson);border-radius:6px;padding:14px;margin-bottom:12px}
+.card h3{font-size:17px;margin-bottom:4px}
+.meta{color:var(--mute);font-size:13px;margin-bottom:12px;line-height:1.4}
+.tag{display:inline-block;background:var(--crimson);font-size:11px;font-weight:800;padding:3px 8px;border-radius:4px;margin-bottom:8px}
+.btn{background:var(--gold);color:#1a1205;border:0;border-radius:6px;padding:11px 16px;font-size:14px;font-weight:800;min-height:44px;cursor:pointer}
+.btn.alt{background:transparent;color:var(--bone);border:1px solid var(--line)}
+.btn:focus-visible,nav button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.player{margin-top:6px}
+video,iframe{width:100%;aspect-ratio:16/9;border:0;border-radius:6px;background:#000;margin-top:8px}
+form label{display:block;font-size:13px;color:var(--mute);margin:12px 0 5px}
+input,select{width:100%;background:var(--ink);color:var(--bone);border:1px solid var(--line);border-radius:6px;padding:12px;font-size:15px;min-height:44px}
+form .btn{margin-top:16px;width:100%}
+.note{font-size:13px;color:var(--mute);margin-top:10px;line-height:1.5}
+.ok{color:var(--gold)}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{text-align:left;color:var(--mute);font-weight:600;font-size:12px;padding:8px 6px;border-bottom:1px solid var(--line)}
+td{padding:11px 6px;border-bottom:1px solid var(--line)}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+tr.first td{color:var(--gold);font-weight:800}
+nav{position:fixed;left:0;right:0;bottom:0;display:flex;background:var(--panel);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+nav button{flex:1;background:none;border:0;color:var(--mute);font-size:13px;font-weight:700;padding:16px 4px;min-height:56px}
+nav button.on{color:var(--gold);box-shadow:inset 0 3px 0 var(--crimson)}
+.empty{color:var(--mute);padding:20px 0;text-align:center}
+</style>
 </head>
 <body>
-  <header>
-    <div class="brand">APEX STREAM & ARENA</div>
-    <div class="ping-badge" id="pingBtn" onclick="checkPing()">Ping: -- ms</div>
-  </header>
+<header>
+  <img src="assets/logo.png" alt="KGL logo">
+  <div class="name">KGL Esports<small>Kargil Gaming League</small></div>
+  <button class="ping" id="pingBtn" type="button">Ping: -- ms</button>
+</header>
+<div class="hero" role="img" aria-label="KGL Tournament banner"></div>
 
-  <div class="tabs">
-    <button class="tab-btn active" id="tabStreams" onclick="switchTab('streams')">Live Streams</button>
-    <button class="tab-btn" id="tabMatches" onclick="switchTab('matches')">Matches</button>
-  </div>
+<main>
+  <section id="live" class="on"><h2>Live now</h2><div id="streamList"></div><div class="player" id="player"></div></section>
+  <section id="matches"><h2>Matches</h2><div id="matchList"></div></section>
+  <section id="register">
+    <h2>Register your team</h2>
+    <form id="regForm">
+      <label for="team">Team name</label><input id="team" required maxlength="40">
+      <label for="captain">Captain name</label><input id="captain" required maxlength="40">
+      <label for="phone">WhatsApp number</label><input id="phone" type="tel" inputmode="tel" required maxlength="15">
+      <label for="match">Match</label><select id="match" required></select>
+      <button class="btn" type="submit">Send registration</button>
+    </form>
+    <p class="note" id="regMsg"></p>
+  </section>
+  <section id="ranks"><h2>Leaderboard</h2>
+    <table><thead><tr><th>#</th><th>Team</th><th class="n">Kills</th><th class="n">Points</th></tr></thead><tbody id="rankBody"></tbody></table>
+  </section>
+</main>
 
-  <div class="container" id="streamsSection">
-    <div class="card">
-      <span class="live-tag">LIVE</span>
-      <div class="title">Weekend Scrims Broadcast</div>
-      <div class="meta">Official Channel • Authorized HLS Stream</div>
-      <button class="btn" onclick="openStream('Weekend Scrims Broadcast', 'https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8', 'hls')">Watch Stream</button>
-    </div>
+<nav>
+  <button class="on" data-tab="live" type="button">Live</button>
+  <button data-tab="matches" type="button">Matches</button>
+  <button data-tab="register" type="button">Register</button>
+  <button data-tab="ranks" type="button">Ranks</button>
+</nav>
 
-    <div class="card">
-      <span class="live-tag">STREAM</span>
-      <div class="title">Arena Highlights & Embed Channel</div>
-      <div class="meta">Official Embed • Replace URL with your own embed link</div>
-      <button class="btn" onclick="openStream('Arena Highlights & Embed Channel', '', 'embed')">Open Embed</button>
-    </div>
+<script>
+/* ===== EDIT YOUR CONTENT HERE ===== */
+const CONFIG = {
+  adminWhatsApp: "",   // country code + number, no + or spaces. Example: "919876543210"
+  streams: [
+    { title: "Weekend Scrims Broadcast", meta: "Official channel · HLS stream", type: "hls",
+      url: "https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8" },
+    { title: "KGL Highlights", meta: "Official embed", type: "embed", url: "" }
+  ],
+  matches: [
+    { title: "Evening Custom Cup", meta: "Solo / Squad · Today 8:00 PM · Prize ₹500",
+      info: "Room ID and password are shared 15 minutes before the match." },
+    { title: "Weekend Clash Series", meta: "4v4 · Saturday 7:00 PM · Slots 12/16",
+      info: "Brackets are announced by the host before the first round." }
+  ],
+  leaderboard: [
+    { team: "Team Alpha", kills: 42, points: 118 },
+    { team: "Ladakh Wolves", kills: 37, points: 104 },
+    { team: "Kargil Kings", kills: 31, points: 96 }
+  ]
+};
+/* ================================== */
 
-    <div class="player-box hidden" id="streamBox"></div>
-  </div>
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
-  <div class="container hidden" id="matchesSection">
-    <div class="card">
-      <div class="title">Evening Custom Cup</div>
-      <div class="meta">Solo / Squad • Today 8:00 PM • Prize: ₹500</div>
-      <button class="btn" onclick="alert('Room ID & Pass will be shared 15 mins before match.')">Room Info</button>
-    </div>
+document.querySelectorAll('nav button').forEach(b => b.addEventListener('click', () => {
+  document.querySelectorAll('nav button').forEach(x => x.classList.toggle('on', x === b));
+  document.querySelectorAll('section').forEach(s => s.classList.toggle('on', s.id === b.dataset.tab));
+  window.scrollTo(0, 0);
+}));
 
-    <div class="card">
-      <div class="title">Weekend Clash Series</div>
-      <div class="meta">4v4 Format • Saturday 7:00 PM • Slots: 12/16</div>
-      <button class="btn" onclick="alert('Registration & brackets are managed by host.')">Match Details</button>
-    </div>
-  </div>
+/* Live streams */
+let hls = null;
+$('streamList').innerHTML = CONFIG.streams.length ? CONFIG.streams.map((s, i) =>
+  `<div class="card"><span class="tag">LIVE</span><h3>${esc(s.title)}</h3><div class="meta">${esc(s.meta)}</div>
+   <button class="btn" data-i="${i}" type="button">Watch</button></div>`).join('')
+  : '<p class="empty">No streams scheduled yet.</p>';
+$('streamList').addEventListener('click', e => {
+  const b = e.target.closest('button[data-i]'); if (b) openStream(CONFIG.streams[+b.dataset.i]);
+});
+function openStream(s) {
+  const box = $('player');
+  if (hls) { hls.destroy(); hls = null; }
+  if (s.type === 'hls' && s.url) {
+    box.innerHTML = `<h3>${esc(s.title)}</h3><video id="vid" controls autoplay playsinline></video>`;
+    const v = $('vid');
+    if (window.Hls && Hls.isSupported()) { hls = new Hls(); hls.loadSource(s.url); hls.attachMedia(v); }
+    else if (v.canPlayType('application/vnd.apple.mpegurl')) { v.src = s.url; }
+    else box.insertAdjacentHTML('beforeend', '<p class="note">This device cannot play HLS streams.</p>');
+  } else if (s.type === 'embed' && /^https:\/\//.test(s.url)) {
+    box.innerHTML = `<h3>${esc(s.title)}</h3><iframe src="${esc(s.url)}" allow="autoplay; fullscreen" allowfullscreen></iframe>`;
+  } else {
+    box.innerHTML = `<h3>${esc(s.title)}</h3><p class="note">No stream link set. Add an https link in CONFIG.streams.</p>`;
+  }
+  box.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+}
 
-  <script>
-    let hlsInstance = null;
+/* Matches */
+$('matchList').innerHTML = CONFIG.matches.length ? CONFIG.matches.map((m, i) =>
+  `<div class="card"><h3>${esc(m.title)}</h3><div class="meta">${esc(m.meta)}</div>
+   <button class="btn alt" data-m="${i}" type="button">Details</button><p class="note" id="mi${i}" hidden>${esc(m.info)}</p></div>`).join('')
+  : '<p class="empty">No matches scheduled yet.</p>';
+$('matchList').addEventListener('click', e => {
+  const b = e.target.closest('button[data-m]'); if (b) { const p = $('mi' + b.dataset.m); p.hidden = !p.hidden; }
+});
+$('match').innerHTML = CONFIG.matches.map(m => `<option>${esc(m.title)}</option>`).join('');
 
-    function switchTab(tab) {
-      const isStreams = tab === 'streams';
-      document.getElementById('streamsSection').classList.toggle('hidden', !isStreams);
-      document.getElementById('matchesSection').classList.toggle('hidden', isStreams);
-      document.getElementById('tabStreams').classList.toggle('active', isStreams);
-      document.getElementById('tabMatches').classList.toggle('active', !isStreams);
-    }
+/* Register */
+$('regForm').addEventListener('submit', e => {
+  e.preventDefault();
+  const d = { team: $('team').value.trim(), captain: $('captain').value.trim(), phone: $('phone').value.trim(), match: $('match').value };
+  const text = `KGL registration%0ATeam: ${encodeURIComponent(d.team)}%0ACaptain: ${encodeURIComponent(d.captain)}%0APhone: ${encodeURIComponent(d.phone)}%0AMatch: ${encodeURIComponent(d.match)}`;
+  try { const list = JSON.parse(localStorage.getItem('kglRegs') || '[]'); list.push(d); localStorage.setItem('kglRegs', JSON.stringify(list)); } catch (_) {}
+  const msg = $('regMsg');
+  if (CONFIG.adminWhatsApp) {
+    msg.className = 'note ok'; msg.textContent = 'Opening WhatsApp. Press send to finish registering.';
+    window.location.href = `https://wa.me/${CONFIG.adminWhatsApp}?text=${text}`;
+  } else {
+    msg.className = 'note'; msg.textContent = 'Saved on this phone only. Set adminWhatsApp in CONFIG so registrations reach the host.';
+  }
+  e.target.reset();
+});
 
-    function openStream(name, url, type) {
-      const box = document.getElementById('streamBox');
-      box.classList.remove('hidden');
+/* Leaderboard */
+const rows = [...CONFIG.leaderboard].sort((a, b) => b.points - a.points);
+$('rankBody').innerHTML = rows.length ? rows.map((r, i) =>
+  `<tr class="${i === 0 ? 'first' : ''}"><td>${i + 1}</td><td>${esc(r.team)}</td><td class="n">${r.kills}</td><td class="n">${r.points}</td></tr>`).join('')
+  : '<tr><td colspan="4" class="empty">No results yet.</td></tr>';
 
-      if (hlsInstance) {
-        hlsInstance.destroy();
-        hlsInstance = null;
-      }
-
-      if (type === 'hls') {
-        box.innerHTML = `<strong>${name}</strong><video id="videoPlayer" controls autoplay playsinline></video>`;
-        const video = document.getElementById('videoPlayer');
-        if (window.Hls && window.Hls.isSupported()) {
-          hlsInstance = new window.Hls();
-          hlsInstance.loadSource(url);
-          hlsInstance.attachMedia(video);
-        } else if (video.canPlayType('application/vnd.apple.mpegurl')) {
-          video.src = url;
-        } else {
-          box.innerHTML += `<p>Browser HLS support nahi mila.</p>`;
-        }
-      } else {
-        box.innerHTML = `<strong>${name}</strong><p>Yahan apna authorized stream/embed URL set karke iframe chala sakte hain.</p>`;
-      }
-      box.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-    }
-
-    async function checkPing() {
-      const badge = document.getElementById('pingBtn');
-      badge.textContent = 'Ping: ...';
-      const start = performance.now();
-      try {
-        await fetch('https://www.google.com/generate_204', { mode: 'no-cors', cache: 'no-store' });
-        const ms = Math.round(performance.now() - start);
-        badge.textContent = `Ping: ${ms} ms`;
-      } catch (e) {
-        badge.textContent = 'Ping: Offline';
-      }
-    }
-
-    checkPing();
-  </script>
+/* Ping */
+async function checkPing() {
+  const b = $('pingBtn'); b.textContent = 'Ping: ...';
+  const t = performance.now();
+  try { await fetch('https://www.google.com/generate_204', { mode: 'no-cors', cache: 'no-store' });
+        b.textContent = `Ping: ${Math.round(performance.now() - t)} ms`; }
+  catch (_) { b.textContent = 'Ping: offline'; }
+}
+$('pingBtn').addEventListener('click', checkPing);
+checkPing();
+</script>
 </body>
 </html>
