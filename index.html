@@ -19,6 +19,10 @@ h1,h2,h3{margin:0;font-style:italic;font-weight:900;letter-spacing:-.02em}
 .btn:focus-visible,.nav button:focus-visible,input:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 .art{flex:0 0 42%;background:#000 url(assets/art.gif) center/cover no-repeat;-webkit-mask-image:linear-gradient(to right,transparent,#000 35%);mask-image:linear-gradient(to right,transparent,#000 35%)}
 
+#intro{align-items:center;justify-content:center;background:#000}
+#intro img{height:min(70vh,320px);width:auto;opacity:0;animation:logoIn 2.2s ease forwards}
+@keyframes logoIn{0%{opacity:0;transform:scale(.92)}30%{opacity:1;transform:scale(1)}80%{opacity:1}100%{opacity:0}}
+@media (prefers-reduced-motion:reduce){#intro img{animation:none;opacity:1}}
 /* 1 loading */
 #loading .left{flex:1;padding:4vh 4vw;display:flex;flex-direction:column;justify-content:center;min-width:0}
 #loading h1{font-size:clamp(30px,8vh,48px)}
@@ -73,8 +77,11 @@ tr.first td{color:var(--gold);font-weight:800}
 </head>
 <body>
 
+<!-- Intro logo -->
+<div id="intro" class="screen on"><img src="assets/kgl-mark.png" alt="KGL Esports"></div>
+
 <!-- Page 1: loading -->
-<div id="loading" class="screen on">
+<div id="loading" class="screen">
   <div class="left">
     <h1>KGL ESPORTS</h1><div class="sub">Kargil Gaming League</div>
     <ul><li>Join daily tournaments</li><li>Register your team in a minute</li><li>Watch live matches</li><li>Check the leaderboard</li></ul>
@@ -163,15 +170,17 @@ function openWhatsApp(text){
 /* Page 1: loading */
 let loaded = document.readyState === 'complete';
 window.addEventListener('load', () => loaded = true);
-const t0 = performance.now();
-const timer = setInterval(() => {
+let t0, timer;
+function runLoading(){ t0 = performance.now();
+timer = setInterval(() => {
   let p = Math.min((performance.now() - t0) / 3200, 1);
   if (!loaded) p = Math.min(p, .9);
   $('ldFill').style.width = (p*100) + '%';
   $('ldPct').textContent = Math.floor(p*100) + '%';
   $('ldText').textContent = 'Loading' + '.'.repeat(1 + Math.floor((performance.now()-t0)/400) % 3);
   if (p >= 1) { clearInterval(timer); setTimeout(start, 250); }
-}, 60);
+}, 60); }
+setTimeout(() => { show('loading'); runLoading(); }, 2300);
 function start(){ const me = store.get(); if (me) enterApp(me); else show('login'); }
 
 /* Page 2: login */
