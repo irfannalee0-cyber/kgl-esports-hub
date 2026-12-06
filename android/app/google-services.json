@@ -12,7 +12,20 @@
           "package_name": "com.kgl.esports"
         }
       },
-      "oauth_client": [],
+      "oauth_client": [
+        {
+          "client_id": "1058241395427-mjrjsffr0n43o16sf3fdtchj8kjqd2kb.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.kgl.esports",
+            "certificate_hash": "32409f23a327f82b11049cb9dedc779fb81e5858"
+          }
+        },
+        {
+          "client_id": "1058241395427-0mcaik2je69ieoh55i0ogica2435ge2f.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
       "api_key": [
         {
           "current_key": "AIzaSyBN9oZktGmuzF5Hmq5RvisjMXgeqs0UWnM"
@@ -20,7 +33,12 @@
       ],
       "services": {
         "appinvite_service": {
-          "other_platform_oauth_client": []
+          "other_platform_oauth_client": [
+            {
+              "client_id": "1058241395427-0mcaik2je69ieoh55i0ogica2435ge2f.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
         }
       }
     }
