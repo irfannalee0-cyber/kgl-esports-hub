@@ -1,21 +1,21 @@
 {
   "project_info": {
-    "project_number": "62620715743",
-    "project_id": "irfu-runner-3d",
-    "storage_bucket": "irfu-runner-3d.firebasestorage.app"
+    "project_number": "1058241395427",
+    "project_id": "kgl-esports",
+    "storage_bucket": "kgl-esports.firebasestorage.app"
   },
   "client": [
     {
       "client_info": {
-        "mobilesdk_app_id": "1:62620715743:android:c6025891f8b2e075bab76a",
+        "mobilesdk_app_id": "1:1058241395427:android:9f50e72392c805de65a3d6",
         "android_client_info": {
-          "package_name": "IRFU.RUNNER"
+          "package_name": "com.kgl.esports"
         }
       },
       "oauth_client": [],
       "api_key": [
         {
-          "current_key": "AIzaSyCvkRmn1wQ6lvevB42Qc6_fHPQBCASPTvA"
+          "current_key": "AIzaSyBN9oZktGmuzF5Hmq5RvisjMXgeqs0UWnM"
         }
       ],
       "services": {
