@@ -1,6 +1,9 @@
 plugins {
     id 'com.android.application'
+    id 'com.google.gms.google-services'
 }
+
+def kglStorePass = System.getenv("KGL_STORE_PASS")
 
 android {
     namespace 'com.kgl.esports'
@@ -10,8 +13,27 @@ android {
         applicationId "com.kgl.esports"
         minSdk 24
         targetSdk 34
-        versionCode 1
-        versionName "1.0"
+        versionCode 2
+        versionName "1.1"
+    }
+
+    signingConfigs {
+        if (kglStorePass) {
+            kgl {
+                storeFile file(System.getenv("KGL_KEYSTORE"))
+                storePassword kglStorePass
+                keyAlias System.getenv("KGL_KEY_ALIAS")
+                keyPassword System.getenv("KGL_KEY_PASS")
+            }
+        }
+    }
+
+    buildTypes {
+        debug {
+            if (kglStorePass) {
+                signingConfig signingConfigs.kgl
+            }
+        }
     }
 
     compileOptions {
@@ -22,4 +44,7 @@ android {
 
 dependencies {
     implementation 'androidx.webkit:webkit:1.11.0'
+    implementation platform('com.google.firebase:firebase-bom:33.5.1')
+    implementation 'com.google.firebase:firebase-auth'
+    implementation 'com.google.android.gms:play-services-auth:21.2.0'
 }

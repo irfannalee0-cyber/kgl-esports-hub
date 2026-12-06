@@ -29,7 +29,23 @@ jobs:
           cp index.html android/app/src/main/assets/www/
           cp -r assets android/app/src/main/assets/www/
 
-      - name: Build debug APK
+      - name: Restore signing key
+        env:
+          KGL_KEYSTORE_B64: ${{ secrets.KGL_KEYSTORE_B64 }}
+        run: |
+          if [ -n "$KGL_KEYSTORE_B64" ]; then
+            echo "$KGL_KEYSTORE_B64" | base64 -d > "$GITHUB_WORKSPACE/android/kgl.keystore"
+            echo "Signing key restored"
+          else
+            echo "No signing key set, using a temporary debug key"
+          fi
+
+      - name: Build APK
+        env:
+          KGL_KEYSTORE: ${{ github.workspace }}/android/kgl.keystore
+          KGL_STORE_PASS: ${{ secrets.KGL_STORE_PASS }}
+          KGL_KEY_PASS: ${{ secrets.KGL_KEY_PASS }}
+          KGL_KEY_ALIAS: ${{ secrets.KGL_KEY_ALIAS }}
         run: gradle -p android assembleDebug --no-daemon
 
       - name: Publish APK as a release

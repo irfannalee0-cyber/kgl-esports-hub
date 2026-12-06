@@ -99,6 +99,7 @@ tr.first td{color:var(--gold);font-weight:800}
     <label for="pName">Player name</label><input id="pName" maxlength="30" autocomplete="off">
     <label for="pUid">Game UID</label><input id="pUid" inputmode="numeric" maxlength="15" autocomplete="off">
     <div class="btns">
+      <button class="btn alt" id="googleBtn" type="button">Sign in with Google</button>
       <button class="btn" id="enterBtn" type="button">Enter app</button>
       <button class="btn wa" id="waRegBtn" type="button">Register on WhatsApp</button>
     </div>
@@ -184,23 +185,35 @@ setTimeout(() => { show('loading'); runLoading(); }, 2300);
 function start(){ const me = store.get(); if (me) enterApp(me); else show('login'); }
 
 /* Page 2: login */
+let gEmail = '';
 function readForm(){
   const name = $('pName').value.trim(), uid = $('pUid').value.trim();
   if (!name || !uid) { $('loginErr').textContent = 'Enter your player name and game UID.'; return null; }
-  $('loginErr').textContent = ''; return { name, uid };
+  $('loginErr').textContent = ''; return { name, uid, email: gEmail };
 }
+$('googleBtn').addEventListener('click', () => {
+  if (window.AndroidBridge) { $('loginErr').textContent = 'Opening Google...'; AndroidBridge.signInWithGoogle(); }
+  else $('loginErr').textContent = 'Google sign-in works in the KGL app only.';
+});
+window.onGoogleLogin = r => {
+  if (r.error) { $('loginErr').textContent = r.error; return; }
+  gEmail = r.email;
+  if (r.name) $('pName').value = r.name;
+  $('loginErr').textContent = 'Signed in as ' + r.email + '. Enter your game UID to continue.';
+  $('pUid').focus();
+};
 $('enterBtn').addEventListener('click', () => { const me = readForm(); if (me) { store.set(me); enterApp(me); } });
 $('waRegBtn').addEventListener('click', () => {
   const me = readForm(); if (!me) return;
   store.set(me);
   if (!CONFIG.adminWhatsApp) { toast('Host WhatsApp number is not set yet. Entering the app.'); enterApp(me); return; }
   enterApp(me);
-  openWhatsApp(`KGL player registration\nName: ${me.name}\nUID: ${me.uid}`);
+  openWhatsApp(`KGL player registration\nName: ${me.name}\nUID: ${me.uid}` + (me.email ? `\nEmail: ${me.email}` : ''));
 });
 
 /* App */
 function enterApp(me){ $('who').textContent = `${me.name} · UID ${me.uid}`; show('app'); }
-$('logoutBtn').addEventListener('click', () => { store.clear(); $('pName').value=''; $('pUid').value=''; show('login'); });
+$('logoutBtn').addEventListener('click', () => { store.clear(); gEmail = ''; if (window.AndroidBridge) AndroidBridge.signOut(); $('pName').value=''; $('pUid').value=''; show('login'); });
 document.querySelectorAll('.nav .tab').forEach(b => b.addEventListener('click', () => {
   document.querySelectorAll('.nav .tab').forEach(x => x.classList.toggle('on', x === b));
   document.querySelectorAll('.page').forEach(p => p.classList.toggle('on', p.id === 'p-' + b.dataset.page));

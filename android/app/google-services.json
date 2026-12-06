@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "62620715743",
+    "project_id": "irfu-runner-3d",
+    "storage_bucket": "irfu-runner-3d.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:62620715743:android:c6025891f8b2e075bab76a",
+        "android_client_info": {
+          "package_name": "IRFU.RUNNER"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCvkRmn1wQ6lvevB42Qc6_fHPQBCASPTvA"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
